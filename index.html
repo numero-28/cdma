@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDMA · Ciudad de Madrid — Bar de tacos al carbón</title>
+  <meta name="description" content="CDMA, un bar de tacos al carbón en Madrid. Mesón de Paredes, 5.">
+  <meta name="theme-color" content="#f2f0ef">
+  <link rel="preload" href="css/fonts/VTCMartin-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="css/fonts/BAYARD-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ LANDING ============ -->
+  <header class="landing" id="inicio">
+    <div class="landing__inner">
+      <h1 class="landing__logo">
+        <img src="media/cdma-logo-ciudad.png" alt="CDMA — Ciudad de Madrid">
+      </h1>
+
+      <p class="landing__title">UN BAR DE TACOS AL CARBóN EN MADRID</p>
+
+      <p class="landing__contact">
+        <!-- Sustituir href por el enlace definitivo de Google Maps -->
+        <a class="js-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Mes%C3%B3n+de+Paredes+5%2C+28012+Madrid" target="_blank" rel="noopener">MESÓN DE PAREDES, 5, 28012</a>
+        <a href="tel:+34918489910">TLF.+34 918 489 910</a>
+      </p>
+
+      <p class="landing__hours">13:00 - 17:00 <span class="sep">|</span> 20:00 - 02:00</p>
+    </div>
+
+    <button class="landing__cta" id="cta" type="button">A POR LO QUE VIENES</button>
+  </header>
+
+ <!-- ============ MENÚ + FOOTER (100vh) ============ -->
+  <div class="menu-page" id="menu">
+
+    <main class="menu">
+
+      <section class="col col--entrantes">
+        <h2 class="col__title">ENTRANTES</h2>
+        <ul class="list">
+          <li><span>JUGO DE CARNE</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>CEBOLLITAS CAMBRAY</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>CAZUELITA DE QUESO</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>GUACAMOLE</span><span class="price">€&nbsp;XX</span></li>
+        </ul>
+      </section>
+
+      <section class="col col--salsas">
+        <h2 class="col__title col__title--wide">SALSAS</h2>
+        <p class="oval">NO SE COBRAN</p>
+        <ul class="list">
+          <li><span>VERDE</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>MORITA</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>AGUACATOSA</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>TATEMADA</span><span class="price">€&nbsp;XX</span></li>
+        </ul>
+      </section>
+
+      <section class="col col--tacos">
+        <div class="tacos">
+          <h2 class="tacos__title">TACOS</h2>
+
+          <div class="elige">
+            <div class="elige__row">
+              <img class="elige__img" src="media/cdma-elige.png" alt="Elige">
+              <ul class="elige__list">
+                <li>TACO DE HARINA O MAíZ</li>
+                <li>TACO CON QUESO</li>
+                <li>VOLCáN <span class="note">(en tostada)</span></li>
+              </ul>
+            </div>
+            <p class="copia">
+              <span class="copia__line">* PIDE TU TACO CON COPIA!</span>
+              <span class="note">(doble tortilla)</span>
+            </p>
+          </div>
+
+          <h3 class="tacos__sub tacos__sub--light">EN TROMPO</h3>
+          <ul class="list box">
+            <li><span>PASTOR</span><span class="price">€&nbsp;XX</span></li>
+          </ul>
+
+          <h3 class="tacos__sub">AL CARBóN</h3>
+          <ul class="list box">
+            <li><span>COSTILLA <span class="note">(res)</span></span><span class="price">€&nbsp;XX</span></li>
+            <li><span>CHILE POBLANO CON QUESO</span><span class="price">€&nbsp;XX</span></li>
+            <li><span>CHORIZO <span class="note">(tipo mexicano)</span></span><span class="price">€&nbsp;XX</span></li>
+            <li><span>CAMPECHANO <span class="note">(chorizo y costilla)</span></span><span class="price">€&nbsp;XX</span></li>
+            <li><span>CHULETA <span class="note">(cerdo)</span></span><span class="price">€&nbsp;XX</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="col col--bebidas">
+        <h2 class="col__title">BEBIDAS</h2>
+        <ul class="list">
+          <li><span>AGUAS FRESCAS <span class="note">(horchata y jamaica)</span></span><span class="price">€&nbsp;XX</span></li>
+          <li><span>CAÑA</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>CERVEZAS MEXICANAS</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>REFRESCOS</span><span class="price">€&nbsp;XX</span></li>
+        </ul>
+      </section>
+
+      <section class="col col--postres">
+        <h2 class="col__title">POSTRES</h2>
+        <ul class="list list--light">
+          <li><span>FLAN DE CAJETA</span><span class="price">€&nbsp;XX</span></li>
+          <li><span>PALETAS HELADOS</span><span class="price">€&nbsp;XX</span></li>
+        </ul>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <a class="footer__logo" href="#inicio" id="back-top" aria-label="Volver al inicio">
+        <img src="media/cdma-logo.png" alt="CDMA">
+      </a>
+      <div class="footer__text">
+        <p class="footer__hours">13:00 - 17:00 <span class="sep">|</span> 20:00 - 02:00</p>
+        <p class="footer__city"><span>CIUDAD</span><span>DE</span><span>MADRID</span></p>
+        <p class="footer__name">BAR DE TACOS AL CARBóN</p>
+        <p class="footer__contact">
+          <a class="js-maps" href="https://www.google.com/maps/search/?api=1&amp;query=Mes%C3%B3n+de+Paredes+5%2C+28012+Madrid" target="_blank" rel="noopener">MESÓN DE PAREDES, 5, 28012</a>
+          <a href="tel:+34918489910">TLF.+34 918 489 910</a>
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
