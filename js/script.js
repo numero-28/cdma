@@ -62,6 +62,14 @@ const DURATION = 1100;
     scrollToY(Math.round(window.innerHeight * REVEAL));
   });
 
+  // Al ser un <div>, que también funcione con Enter y Espacio
+  cta.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      cta.click();
+    }
+  });
+
   // Logo del footer: vuelve a la landing
   backTop.addEventListener("click", (e) => {
     e.preventDefault();

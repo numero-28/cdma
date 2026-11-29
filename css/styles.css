@@ -94,16 +94,15 @@ small { font-size: .55em; vertical-align: .15em; }
 .landing {
   min-height: 100vh;
   min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(48px, 9vh, 110px);
-  padding: 40px 5vw;
+  display: grid;
+  grid-template-rows: 4fr auto 5fr;
+  justify-items: center;
+  padding: 0 5vw;
   text-align: center;
 }
 
 .landing__inner {
+  grid-row: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -141,16 +140,22 @@ small { font-size: .55em; vertical-align: .15em; }
 }
 
 .landing__cta {
-  appearance: none;
+  grid-row: 3;
+  align-self: center;
+  display: inline-block;
   background: transparent;
   color: var(--red);
   border: var(--stroke) solid var(--red);
-  border-radius: 8px;
-  padding: .45em 1em .45em;
+  border-radius: 10px;
+  padding: 0.5em 0.8em .5em;
   font-family: var(--bayard);
-  font-size: clamp(18px, 1.7vw, 25px);
+  font-size: clamp(25px, 1.9vw, 28px);
+  line-height: 1;
   word-spacing: .2em;
   cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color .25s ease, color .25s ease;
 }
 .landing__cta:hover {
@@ -234,18 +239,48 @@ small { font-size: .55em; vertical-align: .15em; }
   gap: calc(var(--p) * 12);
   font-family: var(--bayard);
 }
-.col--entrantes .list { margin-top: calc(var(--p) * 36.5); }
-.col--entrantes .list li { font-size: calc(var(--p) * 34.7); line-height: calc(var(--p) * 41.7); }
+.col--entrantes .list { 
+  margin-top: calc(var(--p) * 19.5); 
+}
 
-.col--salsas .list { margin-top: calc(var(--p) * -11.7); }
-.col--salsas .list li { font-size: calc(var(--p) * 40); line-height: calc(var(--p) * 40); }
+.col--entrantes .list li { 
+  font-size: calc(var(--p) * 39); 
+  line-height: calc(var(--p) * 41.7); 
+}
 
-.col--bebidas .list { margin-top: calc(var(--p) * 19.5); }
-.col--bebidas .list li { font-size: calc(var(--p) * 39); line-height: calc(var(--p) * 43); }
-.col--bebidas .note { font-size: calc(var(--p) * 27.75); }
+.col--salsas .list { 
+  margin-top: calc(var(--p) * -11.7); 
+}
 
-.col--postres .list { margin-top: calc(var(--p) * 11.7); }
-.col--postres .list li { font-size: calc(var(--p) * 37.7); line-height: calc(var(--p) * 44); align-items: center; }
+.col--salsas .list li { 
+  font-size: calc(var(--p) * 40); 
+  line-height: calc(var(--p) * 40); 
+}
+
+.col--bebidas .list { 
+  margin-top: calc(var(--p) * 20); 
+}
+
+.col--bebidas .list li { 
+  font-size: calc(var(--p) * 34); 
+  line-height: calc(var(--p) * 43); 
+  font-family: var(--martin);
+  font-weight: 800;
+}
+
+.col--bebidas .note { 
+  font-size: calc(var(--p) * 27.75); 
+}
+
+.col--postres .list { 
+  margin-top: calc(var(--p) * 19.5); 
+}
+
+.col--postres .list li { 
+  font-size: calc(var(--p) * 37.7); 
+  line-height: calc(var(--p) * 44); 
+  align-items: center; 
+}
 
 .list--light li {
   font-family: var(--martin);
@@ -347,13 +382,13 @@ small { font-size: .55em; vertical-align: .15em; }
 .copia__line {
   font-family: var(--martin);
   font-weight: 400;
-  font-size: calc(var(--p) * 22.4);
+  font-size: calc(var(--p) * 24);
   letter-spacing: .03em;
   word-spacing: .38em;
   white-space: nowrap;
 }
 .copia .note {
-  font-size: calc(var(--p) * 18.4);
+  font-size: calc(var(--p) * 21);
   margin-top: calc(var(--p) * -6);
 }
 
@@ -484,6 +519,12 @@ small { font-size: .55em; vertical-align: .15em; }
   .col--entrantes .col__title { text-align: center; }
   .footer { padding: 0 6vw 40px; }
 
+  .col--entrantes .col__title {
+    font-size: calc(var(--p) * 96);
+    letter-spacing: .03em;
+    margin-top: calc(var(--p) * 40);
+  }
+
   /* Platos: más grandes y con el precio cerca. La lista mide lo
      que el plato más largo + el hueco, y se centra en la columna. */
   .menu-page .col .list:not(.box) {
@@ -492,13 +533,11 @@ small { font-size: .55em; vertical-align: .15em; }
     margin-inline: auto;
   }
   .menu-page .col .list:not(.box) li {
-    font-size: 28px;
-    line-height: 1.4;
+    font-size: 30px;
     gap: 28px;
   }
   .menu-page .col .list:not(.box) .note { font-size: 20px; }
-  .menu-page .col .list:not(.box) .price { font-size: 25px; }
-  .col--salsas .list { margin-top: 8px; }
+  .menu-page .col .list:not(.box) .price { font-size: 28px; }
 
   .menu-page .tacos .box li {
     font-size: 23px;
@@ -511,8 +550,12 @@ small { font-size: .55em; vertical-align: .15em; }
   .menu-page .elige__row { gap: 22px; }
   .menu-page .elige__img { width: 70px; }
   .menu-page .elige__list { font-size: 21px; line-height: 1.32; }
-  .menu-page .copia__line { font-size: 16px; }
-  .menu-page .copia .note { font-size: 13px; margin-top: -3px; }
+  .menu-page .copia__line { font-size: 19px; }
+  .menu-page .copia .note { font-size: 17px; margin-top: -3px; }
+
+  .tacos {
+    padding: calc(var(--p) * 35) calc(var(--p) * 48) calc(var(--p) * 50);
+  }
 }
 
 @media (max-width: 640px) {
@@ -556,11 +599,14 @@ small { font-size: .55em; vertical-align: .15em; }
   }
 
   /* ---------- LANDING en móvil ---------- */
-  .landing {
-    gap: 12vw;
-    padding: 40px 0;
+  .landing { 
+    padding: 0; 
+    grid-template-rows: 3fr auto 5fr;
   }
-  .landing__logo img { width: 60vw; }
+
+  .landing__logo img { 
+    width: 56vw; 
+  }
 
   .landing__inner {
     padding-top: 6vh;
@@ -568,9 +614,9 @@ small { font-size: .55em; vertical-align: .15em; }
 
   /* Titular en dos líneas, las dos justificadas al mismo ancho */
   .landing__title {
-    width: 78.9vw;
-    margin-top: 3.66vw;
-    font-size: 11.65vw;
+    width: 85vw;
+    margin-top: 2vw;
+    font-size: 13vw;
     line-height: .93;
     letter-spacing: .02em;
     word-spacing: 0;
@@ -586,15 +632,15 @@ small { font-size: .55em; vertical-align: .15em; }
     flex-direction: column;
     align-items: center;
     gap: 0;
-    margin-top: 3.2vw;
-    font-size: 4.84vw;
+    margin-top: 2.3vw;
+    font-size: 5.5vw;
     line-height: .95;
     letter-spacing: .05em;
   }
 
   .landing__hours {
-    margin-top: 4vw;
-    font-size: 3.6vw;
+    margin-top: 2vw;
+    font-size: 5vw;
   }
 }
 
