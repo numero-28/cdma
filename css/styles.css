@@ -604,6 +604,11 @@ small { font-size: .55em; vertical-align: .15em; }
     padding-block: .15em;
   }
 
+    /* Menú invisible hasta pulsar "A POR LO QUE VIENES";
+     aparece a la vez que baja la pantalla */
+  .menu-page { transition: opacity 1.1s ease; }
+  html.is-locked .menu-page { opacity: 0; }
+
   /* ---------- LANDING en móvil ---------- */
   .landing { 
     padding: 0; 
