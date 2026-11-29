@@ -277,10 +277,8 @@ small { font-size: .55em; vertical-align: .15em; }
   width: calc(var(--p) * 242);
   height: calc(var(--p) * 91);
   margin: calc(var(--p) * 8) auto 0;
-  transform: translateX(calc(var(--p) * -18));
   border: var(--line) solid var(--red);
   border-radius: 50%;
-  padding-left: calc(var(--p) * 17);
   font-family: var(--bayard);
   font-size: calc(var(--p) * 38.5);
   line-height: 1;
@@ -311,6 +309,7 @@ small { font-size: .55em; vertical-align: .15em; }
 .elige__row {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: calc(var(--p) * 33);
 }
 
@@ -484,6 +483,36 @@ small { font-size: .55em; vertical-align: .15em; }
   .col--tacos .tacos { max-width: 420px; margin: 0 auto; }
   .col--entrantes .col__title { text-align: center; }
   .footer { padding: 0 6vw 40px; }
+
+  /* Platos: más grandes y con el precio cerca. La lista mide lo
+     que el plato más largo + el hueco, y se centra en la columna. */
+  .menu-page .col .list:not(.box) {
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .menu-page .col .list:not(.box) li {
+    font-size: 28px;
+    line-height: 1.4;
+    gap: 28px;
+  }
+  .menu-page .col .list:not(.box) .note { font-size: 20px; }
+  .menu-page .col .list:not(.box) .price { font-size: 25px; }
+  .col--salsas .list { margin-top: 8px; }
+
+  .menu-page .tacos .box li {
+    font-size: 23px;
+    line-height: 1.4;
+  }
+  .menu-page .tacos .box .note { font-size: 17px; }
+  .menu-page .tacos .box .price { font-size: 21px; }
+
+  /* ELIGE acompaña el nuevo tamaño de los platos */
+  .menu-page .elige__row { gap: 22px; }
+  .menu-page .elige__img { width: 70px; }
+  .menu-page .elige__list { font-size: 21px; line-height: 1.32; }
+  .menu-page .copia__line { font-size: 16px; }
+  .menu-page .copia .note { font-size: 13px; margin-top: -3px; }
 }
 
 @media (max-width: 640px) {
@@ -493,7 +522,80 @@ small { font-size: .55em; vertical-align: .15em; }
     gap: 36px;
   }
   .footer { flex-direction: column; align-items: center; }
-  .sep { margin: 0 .7em; }
+  .sep { margin: 0 .8em; }
+
+  /* ---------- MENÚ en móvil ----------
+     Todas las listas se alinean al texto de las cajas de TACOS:
+     mismo margen a la izquierda que los platos y precios en la
+     misma columna que los de PASTOR / AL CARBóN.
+     Margen = borde tarjeta + padding tarjeta + borde caja + padding caja */
+  .menu-page {
+    --pad-card: calc(var(--p) * 48);
+    --pad-box: calc(var(--p) * 19);
+    --inset: calc(var(--line) * 2 + var(--pad-card) + var(--pad-box));
+  }
+  .menu-page .tacos {
+    padding-left: var(--pad-card);
+    padding-right: var(--pad-card);
+  }
+  .menu-page .tacos .box,
+  .menu-page .tacos__sub--light + .box {
+    padding-left: var(--pad-box);
+    padding-right: var(--pad-box);
+  }
+  .menu-page .col .list:not(.box) {
+    width: 85%;
+    max-width: none;
+  }
+  .menu-page .col .list:not(.box) li > span:first-child { min-width: 0; }
+  /* Mismo espacio entre platos, pero si un plato salta de línea
+     la segunda queda pegada a la primera */
+  .menu-page .col .list:not(.box) li {
+    line-height: 1.1;
+    padding-block: .15em;
+  }
+
+  /* ---------- LANDING en móvil ---------- */
+  .landing {
+    gap: 12vw;
+    padding: 40px 0;
+  }
+  .landing__logo img { width: 60vw; }
+
+  .landing__inner {
+    padding-top: 6vh;
+  }
+
+  /* Titular en dos líneas, las dos justificadas al mismo ancho */
+  .landing__title {
+    width: 78.9vw;
+    margin-top: 3.66vw;
+    font-size: 11.65vw;
+    line-height: .93;
+    letter-spacing: .02em;
+    word-spacing: 0;
+  }
+  .landing__line {
+    display: block;
+    text-align: justify;
+    text-align-last: justify;
+  }
+
+  /* Dirección y teléfono, uno debajo del otro */
+  .landing__contact {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-top: 3.2vw;
+    font-size: 4.84vw;
+    line-height: .95;
+    letter-spacing: .05em;
+  }
+
+  .landing__hours {
+    margin-top: 4vw;
+    font-size: 3.6vw;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
