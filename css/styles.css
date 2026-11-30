@@ -95,7 +95,7 @@ small { font-size: .55em; vertical-align: .15em; }
   min-height: 100vh;
   min-height: 100svh;
   display: grid;
-  grid-template-rows: 4fr auto 5fr;
+  grid-template-rows: 3fr auto 5fr;
   justify-items: center;
   padding: 0 5vw;
   text-align: center;
@@ -116,27 +116,36 @@ small { font-size: .55em; vertical-align: .15em; }
   margin-top: .1em;
   font-family: var(--martin);
   font-weight: 700;
-  font-size: clamp(34px, 5.2vw, 92px);
+  font-size: clamp(34px, 6.4vw, 100px);
   line-height: .95;
   letter-spacing: .02em;
   word-spacing: .08em;
 }
 
 .landing__contact {
-  margin-top: .2em;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 .5em;
+  gap: 0 .4em;
   font-family: var(--martin);
   font-weight: 400;
-  font-size: clamp(20px, 2.4vw, 42px);
+  font-size: clamp(20px, 3.3vw, 48px);
+  letter-spacing: 2px;
 }
 
 .landing__hours {
-  margin-top: .2em;
+  margin-top: -3px;
   font-family: var(--bayard);
-  font-size: clamp(16px, 1.7vw, 27px);
+  font-size: clamp(16px, 3.1vw, 37px);
+  letter-spacing: 2px;
+}
+
+/* Palabras en Bayard dentro de la dirección y el teléfono */
+.bay {
+  font-family: var(--bayard);
+  font-weight: 400;
+  font-size: 1.17em;
+  letter-spacing: 0;
 }
 
 .landing__cta {
@@ -147,9 +156,9 @@ small { font-size: .55em; vertical-align: .15em; }
   color: var(--red);
   border: var(--stroke) solid var(--red);
   border-radius: 10px;
-  padding: 0.5em 0.8em .5em;
+  padding: 0.35em 0.6em .35em;
   font-family: var(--bayard);
-  font-size: clamp(25px, 1.9vw, 28px);
+  font-size: clamp(25px, 2.1vw, 31px);
   line-height: 1;
   word-spacing: .2em;
   cursor: pointer;
