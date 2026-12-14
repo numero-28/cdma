@@ -1,7 +1,7 @@
 /* =========================================================
    CDMA · Ciudad de Madrid — Menú
    Nota: no usar text-transform: uppercase. Las tildes en
-   minúscula (CARBóN, VOLCáN) son intencionadas en VTC Martin.
+   minúscula (CARBóN, VOLCáN, MAíZ) son intencionadas en VTC Martin.
    ========================================================= */
 
 @font-face {
@@ -34,15 +34,12 @@
 }
 
 :root {
-  --red: #ff412d;
+  --red: #e32213;
   --bg: #f2f0ef;
 
   --martin: "VTC Martin", "Arial Narrow", sans-serif;
   --bayard: "Bayard", "Arial Narrow", sans-serif;
   --marsha: "VTC Marsha", "Arial Black", sans-serif;
-
-  --stroke: 2px;
-  --radius: 14px;
 }
 
 *,
@@ -50,13 +47,6 @@
 *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
-
-/* Scroll bloqueado hasta pulsar "A POR LO QUE VIENES" */
-html.is-locked,
-html.is-locked body {
-  overflow: hidden;
-  overscroll-behavior: none;
-}
 
 body {
   margin: 0;
@@ -70,230 +60,74 @@ body {
 h1, h2, h3, p, ul { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
-a { color: inherit; text-decoration: none; transition: .3s ease;}
+a { color: inherit; text-decoration: none; transition: opacity .3s ease; }
 a:hover { opacity: .75; }
-small { font-size: .55em; vertical-align: .15em; }
 
 ::selection { background: var(--red); color: var(--bg); }
 
 :focus-visible {
-  outline: var(--stroke) solid var(--red);
+  outline: 2px solid var(--red);
   outline-offset: 4px;
 }
 
-.visually-hidden {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
-
-.sep { margin: 0 0.4em; }
-
 /* =========================================================
-   LANDING
+   PÁGINA
+   --p = 1px de la composición de referencia (1848 × 1038).
+   La composición ocupa 671 px de ancho y 948 de alto en esa
+   referencia; se escala con el alto de la pantalla o con el
+   ancho (el que limite) y queda centrada.
    ========================================================= */
-.landing {
+.page {
+  --p: min(calc(100vw / 760), calc(100vh / 1038));
+  --line: max(1.5px, calc(var(--p) * 2));
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  grid-template-rows: 3fr auto 5fr;
-  justify-items: center;
-  padding: 0 5vw;
-  text-align: center;
-}
-
-.landing__inner {
-  grid-row: 2;
   display: flex;
-  flex-direction: column;
   align-items: center;
-}
-
-.landing__logo img {
-  width: clamp(240px, 30vw, 500px);
-}
-
-.landing__title {
-  margin-top: .1em;
-  font-family: var(--martin);
-  font-weight: 700;
-  font-size: clamp(34px, 6.4vw, 100px);
-  line-height: .95;
-  letter-spacing: .02em;
-  word-spacing: .08em;
-}
-
-.landing__contact {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 0 .4em;
-  font-family: var(--martin);
-  font-weight: 400;
-  font-size: clamp(20px, 3.3vw, 48px);
-  letter-spacing: 2px;
-}
-
-.landing__hours {
-  margin-top: -3px;
-  font-family: var(--bayard);
-  font-size: clamp(16px, 3.1vw, 37px);
-  letter-spacing: 2px;
-}
-
-/* Palabras en Bayard dentro de la dirección y el teléfono */
-.bay {
-  font-family: var(--bayard);
-  font-weight: 400;
-  font-size: 1.17em;
-  letter-spacing: 0;
-}
-
-.landing__cta {
-  grid-row: 3;
-  align-self: center;
-  display: inline-block;
-  background: transparent;
-  color: var(--red);
-  border: var(--stroke) solid var(--red);
-  border-radius: 10px;
-  padding: 0.35em 0.6em .35em;
-  font-family: var(--bayard);
-  font-size: clamp(25px, 2.1vw, 31px);
-  line-height: 1;
-  word-spacing: .2em;
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  transition: background-color .35s ease, color .35s ease;
-}
-.landing__cta:hover {
-  background: var(--red);
-  color: var(--bg);
-}
-
-/* =========================================================
-   MENÚ + FOOTER — ocupa exactamente 100vh
-   --p = 1px de la composición de referencia (2216 × 1134).
-   Todo el bloque se escala con el ancho o con el alto de la
-   pantalla (el que limite) y mantiene la composición exacta.
-   ========================================================= */
-.menu-page {
-  --p: min(calc(100vw / 2216), calc(100vh / 1134));
-  --line: max(1.5px, calc(var(--p) * 3));
-  height: 100vh;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
 }
 @supports (height: 100svh) {
-  .menu-page { --p: min(calc(100vw / 2216), calc(100svh / 1134)); }
+  .page { --p: min(calc(100vw / 760), calc(100svh / 1038)); }
 }
 
-.menu {
+.sheet {
   display: grid;
-  /* columna · hueco · columna · hueco · TACOS · hueco · columna · hueco · columna */
-  grid-template-columns:
-    calc(var(--p) * 360) calc(var(--p) * 69)
-    calc(var(--p) * 364) calc(var(--p) * 37)
-    calc(var(--p) * 432) calc(var(--p) * 40)
-    calc(var(--p) * 363) calc(var(--p) * 69)
-    calc(var(--p) * 362);
+  grid-template-columns: calc(var(--p) * 333) calc(var(--p) * 316);
+  grid-template-areas:
+    "left  right"
+    "foot  foot";
+  column-gap: calc(var(--p) * 22);
   align-items: start;
-  width: calc(var(--p) * 2216);
-  margin: 0 auto;
-  padding: calc(var(--p) * 21) calc(var(--p) * 58) 0 calc(var(--p) * 62);
 }
-.col--entrantes { grid-column: 1; }
-.col--salsas    { grid-column: 3; }
-.col--tacos     { grid-column: 5; }
-.col--bebidas   { grid-column: 7; }
-.col--postres   { grid-column: 9; }
+.col--left  { grid-area: left; }
+.col--right { grid-area: right; }
+.footer     { grid-area: foot; }
 
-/* Títulos de columna */
-.col__title {
+/* =========================================================
+   TÍTULOS Y LISTAS
+   ========================================================= */
+.block__title {
   font-family: var(--martin);
   font-weight: 700;
+  font-size: calc(var(--p) * 55.7);
   line-height: 1;
   text-align: center;
 }
-.col--entrantes .col__title {
-  text-align: left;
-  font-size: calc(var(--p) * 96);
-  letter-spacing: .03em;
-  margin-top: calc(var(--p) * 24.5);
-}
-.col--bebidas .col__title {
-  font-size: calc(var(--p) * 85);
-  letter-spacing: .015em;
-  margin-top: calc(var(--p) * 28.5);
-}
-.col--postres .col__title {
-  font-size: calc(var(--p) * 75);
-  margin-top: calc(var(--p) * 33.5);
-}
-.col__title--wide {
+.block__title--wide {
   font-family: var(--marsha);
-  font-size: calc(var(--p) * 69);
-  margin-top: calc(var(--p) * 39);
+  font-size: calc(var(--p) * 46);
 }
 
-/* Listas con precio a la derecha */
+.list {
+  margin-inline: auto;
+}
 .list li {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: calc(var(--p) * 12);
+  gap: calc(var(--p) * 8);
   font-family: var(--bayard);
-}
-.col--entrantes .list { 
-  margin-top: calc(var(--p) * 19.5); 
-}
-
-.col--entrantes .list li { 
-  font-size: calc(var(--p) * 39); 
-  line-height: calc(var(--p) * 41.7); 
-}
-
-.col--salsas .list { 
-  margin-top: calc(var(--p) * -11.7); 
-}
-
-.col--salsas .list li { 
-  font-size: calc(var(--p) * 40); 
-  line-height: calc(var(--p) * 40); 
-}
-
-.col--bebidas .list { 
-  margin-top: calc(var(--p) * 20); 
-}
-
-.col--bebidas .list li { 
-  font-size: calc(var(--p) * 34); 
-  line-height: calc(var(--p) * 43); 
-  font-family: var(--martin);
-  font-weight: 800;
-}
-
-.col--bebidas .note { 
-  font-size: calc(var(--p) * 27.75); 
-}
-
-.col--postres .list { 
-  margin-top: calc(var(--p) * 19.5); 
-}
-
-.col--postres .list li { 
-  font-size: calc(var(--p) * 37.7); 
-  line-height: calc(var(--p) * 44); 
-  align-items: center; 
-}
-
-.list--light li {
-  font-family: var(--martin);
-  font-weight: 400;
+  white-space: nowrap;
 }
 
 /* Precios: Bayard, mayúsculas, mismo tamaño en todo el menú */
@@ -301,7 +135,7 @@ small { font-size: .55em; vertical-align: .15em; }
   flex-shrink: 0;
   font-family: var(--bayard);
   font-weight: 400;
-  font-size: calc(var(--p) * 31.5);
+  font-size: calc(var(--p) * 25);
   line-height: 1;
 }
 
@@ -313,157 +147,184 @@ small { font-size: .55em; vertical-align: .15em; }
   white-space: nowrap;
 }
 
-/* Óvalo "NO SE COBRAN" */
+/* ---------- ENTRANTES ---------- */
+.block--entrantes .block__title {
+  text-align: left;
+  font-size: calc(var(--p) * 60);
+  margin: calc(var(--p) * 10) 0 0 calc(var(--p) * 25);
+}
+.block--entrantes .list {
+  width: calc(var(--p) * 287);
+  margin: calc(var(--p) * 16) 0 0 calc(var(--p) * 25);
+}
+.block--entrantes .list li {
+  font-size: calc(var(--p) * 25.1);
+  line-height: calc(var(--p) * 25.3);
+}
+
+/* ---------- BEBIDAS ---------- */
+.block--bebidas .block__title { margin-top: calc(var(--p) * 76); }
+.block--bebidas .list {
+  width: calc(var(--p) * 252);
+  margin-top: calc(var(--p) * 17);
+}
+.block--bebidas .list li {
+  font-family: var(--martin);
+  font-weight: 700;
+  font-size: calc(var(--p) * 21.4);
+  line-height: calc(var(--p) * 25.3);
+}
+.block--bebidas .note { font-size: calc(var(--p) * 16); }
+
+/* ---------- SALSAS ---------- */
+.block--salsas .block__title { margin-top: calc(var(--p) * 52); }
+
 .oval {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: calc(var(--p) * 242);
-  height: calc(var(--p) * 91);
-  margin: calc(var(--p) * 8) auto 0;
+  width: calc(var(--p) * 138);
+  height: calc(var(--p) * 51);
+  margin: calc(var(--p) * 5) auto 0;
   border: var(--line) solid var(--red);
   border-radius: 50%;
   font-family: var(--bayard);
-  font-size: calc(var(--p) * 38.5);
+  font-size: calc(var(--p) * 23.5);
   line-height: 1;
   letter-spacing: -.03em;
   word-spacing: .22em;
 }
 
+.block--salsas .list {
+  width: calc(var(--p) * 252);
+  margin-top: calc(var(--p) * -2);
+}
+.block--salsas .list li {
+  font-size: calc(var(--p) * 25.1);
+  line-height: calc(var(--p) * 25.67);
+}
+
+/* ---------- POSTRES ---------- */
+.block--postres .block__title { margin-top: calc(var(--p) * 42); }
+.block--postres .list {
+  width: calc(var(--p) * 252);
+  margin-top: calc(var(--p) * 17);
+}
+.list--light li {
+  font-family: var(--martin);
+  font-weight: 400;
+  font-size: calc(var(--p) * 23);
+  line-height: calc(var(--p) * 24);
+}
+
+/* ---------- LOGO MENÚ ---------- */
+.menu-logo img {
+  width: calc(var(--p) * 302);
+  margin: 0 auto;
+}
+
 /* =========================================================
-   TACOS (columna central)
+   TACOS
    ========================================================= */
 .tacos {
+  margin: calc(var(--p) * 22) 0 0 calc(var(--p) * 2);
   border: var(--line) solid var(--red);
-  border-radius: calc(var(--p) * 30);
-  padding: calc(var(--p) * 1.5) calc(var(--p) * 48) calc(var(--p) * 41);
+  border-radius: calc(var(--p) * 22);
+  padding: calc(var(--p) * 15.5) calc(var(--p) * 37) calc(var(--p) * 33) calc(var(--p) * 38);
 }
 
 .tacos__title {
   font-family: var(--bayard);
   font-weight: 400;
-  font-size: calc(var(--p) * 156);
+  font-size: calc(var(--p) * 84.6);
   line-height: 1;
   letter-spacing: .013em;
   text-align: center;
 }
 
-.elige { margin-top: calc(var(--p) * 31.3); }
-
-.elige__row {
+/* Bloque ELIGE, centrado dentro de la tarjeta */
+.elige {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--p) * 33);
+  gap: calc(var(--p) * 25);
+  margin-top: calc(var(--p) * 28.4);
 }
-
 .elige__img {
   flex: 0 0 auto;
-  width: calc(var(--p) * 93);
+  width: calc(var(--p) * 64);
 }
-
 .elige__list {
   font-family: var(--martin);
   font-weight: 700;
-  font-size: calc(var(--p) * 28.5);
-  line-height: calc(var(--p) * 37.5);
+  font-size: calc(var(--p) * 20);
+  line-height: calc(var(--p) * 25);
   white-space: nowrap;
 }
 .elige__list li::before {
   content: "";
   display: inline-block;
-  width: .32em;
-  height: .32em;
-  margin-right: .38em;
+  width: .25em;
+  height: .25em;
+  margin-right: .6em;
   border-radius: 50%;
   background: currentColor;
-  vertical-align: .2em;
+  vertical-align: .22em;
 }
-.elige__list .note { margin-left: .15em; }
-
-.copia {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: calc(var(--p) * 14);
-  line-height: 1;
-}
-.copia__line {
-  font-family: var(--martin);
-  font-weight: 400;
-  font-size: calc(var(--p) * 24);
-  letter-spacing: .03em;
-  word-spacing: .38em;
-  white-space: nowrap;
-}
-.copia .note {
-  font-size: calc(var(--p) * 21);
-  margin-top: calc(var(--p) * -6);
-}
+.elige__list .note { margin-left: .1em; }
 
 .tacos__sub {
   font-family: var(--martin);
   font-weight: 700;
-  font-size: calc(var(--p) * 50);
   line-height: 1;
 }
 .tacos__sub--light {
   font-weight: 400;
-  font-size: calc(var(--p) * 55.7);
-  letter-spacing: .02em;
-  margin-top: calc(var(--p) * 17);
+  font-size: calc(var(--p) * 43);
+  letter-spacing: .015em;
+  margin-top: calc(var(--p) * 40);
 }
-.tacos__sub:not(.tacos__sub--light) {
-  margin-top: calc(var(--p) * 35);
+.tacos__sub--bold {
+  font-size: calc(var(--p) * 38.6);
   letter-spacing: -.03em;
+  margin-top: calc(var(--p) * 36.2);
 }
-.tacos__sub:not(.tacos__sub--light) + .box { margin-top: calc(var(--p) * 12); }
 
 .box {
-  margin-top: calc(var(--p) * 14);
+  width: 100%;
   border: var(--line) solid var(--red);
-  border-radius: calc(var(--p) * 18);
-  padding: calc(var(--p) * 15) calc(var(--p) * 17) calc(var(--p) * 18) calc(var(--p) * 19);
+  border-radius: calc(var(--p) * 12);
+  margin-top: calc(var(--p) * 7.2);
+  padding: calc(var(--p) * 11) calc(var(--p) * 16) calc(var(--p) * 12);
 }
 .box li {
-  gap: calc(var(--p) * 6);
-  font-size: calc(var(--p) * 31.8);
-  line-height: calc(var(--p) * 43);
-  white-space: nowrap;
+  font-size: calc(var(--p) * 21.8);
+  line-height: calc(var(--p) * 25);
 }
-.box .note { font-size: calc(var(--p) * 23.5); }
-/* Caja de PASTOR (una sola línea) */
-.tacos__sub--light + .box { padding-top: calc(var(--p) * 1.5); padding-bottom: calc(var(--p) * 5.5); }
-.tacos__sub--light + .box li { font-size: calc(var(--p) * 33); }
+.box .note { font-size: calc(var(--p) * 16); }
+
+.box--single {
+  margin-top: calc(var(--p) * 4.5);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.box--single li { line-height: calc(var(--p) * 39); }
 
 /* =========================================================
-   FOOTER (logo + horario + nombre + dirección y teléfono)
+   LOGO + INFORMACIÓN (parte inferior)
    ========================================================= */
 .footer {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  gap: calc(var(--p) * 39);
-  padding-bottom: calc(var(--p) * 51);
+  display: grid;
+  grid-template-columns: calc(var(--p) * 333) calc(var(--p) * 316);
+  column-gap: calc(var(--p) * 22);
+  align-items: end;
+  margin-top: calc(var(--p) * 19);
 }
 
-.footer__logo {
-  display: block;
-  flex-shrink: 0;
-  cursor: pointer;
-  transition: .3s ease;
-}
-
-.footer__logo:hover { 
-  opacity: 0.85;
-}
-
-.footer__logo img { 
-  width: calc(var(--p) * 345); 
-}
+.footer__logo { width: calc(var(--p) * 284); }
 
 .footer__text {
-  margin-bottom: calc(var(--p) * -1);
+  margin-bottom: calc(var(--p) * -5);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -473,197 +334,111 @@ small { font-size: .55em; vertical-align: .15em; }
 
 .footer__hours {
   font-family: var(--bayard);
-  font-size: calc(var(--p) * 23.5);
+  font-size: calc(var(--p) * 15);
 }
 .footer__hours .sep { margin: 0 .9em; }
 
 /* CIUDAD DE MADRID: Bayard mayúscula */
 .footer__city {
   display: flex;
-  gap: calc(var(--p) * 39.6);
+  gap: calc(var(--p) * 35);
   font-family: var(--bayard);
-  font-size: calc(var(--p) * 53.5);
-  margin-top: calc(var(--p) * -6);
+  font-size: calc(var(--p) * 43.5);
+  margin-top: calc(var(--p) * -1);
 }
 
 /* BAR DE TACOS AL CARBóN: Martin Bold */
 .footer__name {
   font-family: var(--martin);
   font-weight: 700;
-  font-size: calc(var(--p) * 47);
-  letter-spacing: .025em;
-  word-spacing: .275em;
-  margin-top: calc(var(--p) * -8);
+  font-size: calc(var(--p) * 40);
+  letter-spacing: .01em;
+  word-spacing: .1em;
+  white-space: nowrap;
+  margin-top: calc(var(--p) * -6);
 }
 
+/* Dirección y teléfono: palabras en Bayard, números en Martin */
 .footer__contact {
   display: flex;
   justify-content: center;
   gap: 0 .5em;
   font-family: var(--martin);
   font-weight: 400;
-  font-size: calc(var(--p) * 31.7);
+  font-size: calc(var(--p) * 25.5);
   letter-spacing: .047em;
   white-space: nowrap;
+  margin-top: calc(var(--p) * -4);
+}
+.bay {
+  font-family: var(--bayard);
+  font-weight: 400;
+  font-size: 1.17em;
+  letter-spacing: 0;
 }
 
 /* =========================================================
-   RESPONSIVE
-   Por debajo de 1180px el menú no cabe en una pantalla:
-   deja de ser 100vh fijo y crece con el contenido.
+   MÓVIL — una sola columna
    ========================================================= */
-@media (max-width: 1180px) {
-  .menu-page {
-    --p: .62px;
-    --line: 2px;
-    height: auto;
-    min-height: 100svh;
-    overflow: visible;
-    gap: 56px;
+@media (max-width: 600px) {
+  .page {
+    --p: calc(100vw / 400);
+    align-items: flex-start;
+    padding: calc(var(--p) * 40) 0 calc(var(--p) * 48);
   }
-  .menu {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    width: 100%;
-    max-width: 820px;
-    padding: 24px 6vw 0;
+  .sheet {
+    grid-template-columns: calc(var(--p) * 333);
+    grid-template-areas:
+      "right"
+      "left"
+      "foot";
   }
-  .menu .col { grid-column: auto; }
-  .col--tacos { grid-column: 1 / -1 !important; order: -1; }
-  .col--tacos .tacos { max-width: 420px; margin: 0 auto; }
-  .col--entrantes .col__title { text-align: center; }
-  .footer { padding: 0 6vw 40px; }
-
-  .col--entrantes .col__title {
-    font-size: calc(var(--p) * 96);
-    letter-spacing: .03em;
-    margin-top: calc(var(--p) * 40);
-  }
-
-  /* Platos: más grandes y con el precio cerca. La lista mide lo
-     que el plato más largo + el hueco, y se centra en la columna. */
-  .menu-page .col .list:not(.box) {
-    width: max-content;
-    max-width: 100%;
-    margin-inline: auto;
-  }
-  .menu-page .col .list:not(.box) li {
-    font-size: 30px;
-    gap: 28px;
-  }
-  .menu-page .col .list:not(.box) .note { font-size: 20px; }
-  .menu-page .col .list:not(.box) .price { font-size: 28px; }
-
-  .menu-page .tacos .box li {
-    font-size: 23px;
-    line-height: 1.4;
-  }
-  .menu-page .tacos .box .note { font-size: 17px; }
-  .menu-page .tacos .box .price { font-size: 21px; }
-
-  /* ELIGE acompaña el nuevo tamaño de los platos */
-  .menu-page .elige__row { gap: 22px; }
-  .menu-page .elige__img { width: 70px; }
-  .menu-page .elige__list { font-size: 21px; line-height: 1.32; }
-  .menu-page .copia__line { font-size: 19px; }
-  .menu-page .copia .note { font-size: 17px; margin-top: -3px; }
-
-  .tacos {
-    padding: calc(var(--p) * 35) calc(var(--p) * 48) calc(var(--p) * 50);
-  }
-}
-
-@media (max-width: 640px) {
-  .menu {
-    grid-template-columns: 1fr;
-    max-width: 420px;
-    gap: 36px;
-  }
-  .footer { flex-direction: column; align-items: center; }
-  .sep { margin: 0 .8em; }
-
-  /* ---------- MENÚ en móvil ----------
-     Todas las listas se alinean al texto de las cajas de TACOS:
-     mismo margen a la izquierda que los platos y precios en la
-     misma columna que los de PASTOR / AL CARBóN.
-     Margen = borde tarjeta + padding tarjeta + borde caja + padding caja */
-  .menu-page {
-    --pad-card: calc(var(--p) * 48);
-    --pad-box: calc(var(--p) * 19);
-    --inset: calc(var(--line) * 2 + var(--pad-card) + var(--pad-box));
-  }
-  .menu-page .tacos {
-    padding-left: var(--pad-card);
-    padding-right: var(--pad-card);
-  }
-  .menu-page .tacos .box,
-  .menu-page .tacos__sub--light + .box {
-    padding-left: var(--pad-box);
-    padding-right: var(--pad-box);
-  }
-  .menu-page .col .list:not(.box) {
-    width: 85%;
-    max-width: none;
-  }
-  .menu-page .col .list:not(.box) li > span:first-child { min-width: 0; }
-  /* Mismo espacio entre platos, pero si un plato salta de línea
-     la segunda queda pegada a la primera */
-  .menu-page .col .list:not(.box) li {
-    line-height: 1.1;
-    padding-block: .15em;
-  }
-
-    /* Menú invisible hasta pulsar "A POR LO QUE VIENES";
-     aparece a la vez que baja la pantalla */
-  .menu-page { transition: opacity 1.1s ease; }
-  html.is-locked .menu-page { opacity: 0; }
-
-  /* ---------- LANDING en móvil ---------- */
-  .landing { 
-    padding: 0; 
-    grid-template-rows: 3fr auto 5fr;
-  }
-
-  .landing__logo img { 
-    width: 56vw; 
-  }
-
-  .landing__inner {
-    padding-top: 6vh;
-  }
-
-  /* Titular en dos líneas, las dos justificadas al mismo ancho */
-  .landing__title {
-    width: 85vw;
-    margin-top: 2vw;
-    font-size: 13vw;
-    line-height: .93;
-    letter-spacing: .02em;
-    word-spacing: 0;
-  }
-  .landing__line {
-    display: block;
-    text-align: justify;
-    text-align-last: justify;
-  }
-
-  /* Dirección y teléfono, uno debajo del otro */
-  .landing__contact {
+  /* Orden en móvil: ME NÚ, ENTRANTES, TACOS, BEBIDAS, SALSAS, POSTRES */
+  .col--right, .col--left { display: contents; }
+  .menu-logo        { order: 1; }
+  .block--entrantes { order: 2; }
+  .tacos            { order: 3; }
+  .block--bebidas   { order: 4; }
+  .block--salsas    { order: 5; }
+  .block--postres   { order: 6; }
+  .footer           { order: 7; }
+  .sheet {
+    display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0;
-    margin-top: 2.3vw;
-    font-size: 5.5vw;
-    line-height: .95;
-    letter-spacing: .05em;
+    width: calc(var(--p) * 333);
   }
+  .tacos, .footer { align-self: stretch; }
 
-  .landing__hours {
-    margin-top: 2vw;
-    font-size: 5vw;
+  .block--entrantes .block__title { text-align: center; margin: calc(var(--p) * 50) 0 0; }
+  .block--entrantes .list,
+  .block--bebidas .list,
+  .block--salsas .list,
+  .block--postres .list { width: calc(var(--p) * 287); margin-left: auto; margin-right: auto; }
+  .tacos { margin: calc(var(--p) * 50) 0 0; }
+  .block--bebidas .block__title { margin-top: calc(var(--p) * 60); }
+
+  .footer {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    row-gap: calc(var(--p) * 30);
+    margin-top: calc(var(--p) * 70);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+/* =========================================================
+   ENTRADA: al cargar, la página aparece a través de un
+   fundido desde una pantalla roja
+   ========================================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--red);
+  pointer-events: none;
+  animation: entrada-roja 1.2s ease .4s forwards;
+}
+@keyframes entrada-roja {
+  to { opacity: 0; visibility: hidden; }
 }
