@@ -391,7 +391,25 @@ a:hover { opacity: .75; }
   letter-spacing: 0;
 }
 
-
+/* =========================================================
+   MÓVIL — misma composición, centrada y casi a todo el ancho.
+   El alto es el de la propia carta (sin forzar la pantalla).
+   ========================================================= */
+@media (max-width: 700px) {
+  .page {
+    --p: calc(92vw / 1133);          /* 92vw = ancho de la carta en móvil */
+    min-height: 0;
+    padding: 6vw 0;
+  }
+  .sheet {
+    width: calc(var(--p) * 1133);    /* ancho real de la carta (caja de SALSAS) */
+    padding-left: calc(var(--p) * 2);
+  }
+  .footer {
+    width: calc(var(--p) * 1133);
+    margin-left: calc(var(--p) * -2);
+  }
+}
 /* =========================================================
    ENTRADA: al cargar, la página aparece a través de un
    fundido desde una pantalla roja
