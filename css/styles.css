@@ -342,7 +342,7 @@ a:hover { opacity: .75; }
   font-size: calc(var(--q) * 22);
   line-height: 0.6;
 }
-.footer__hours .sep { margin: 0 .9em; }
+.footer__hours .sep { margin: 0 .7em; }
 
 /* CIUDAD DE MADRID: Bayard mayúscula */
 .footer__city {
