@@ -94,7 +94,8 @@ a:hover { opacity: .75; }
    --p: min(calc(100vw / 1241), calc(1000px / 1241));             */
 
 .sheet {
-  width: calc(var(--p) * 1241);
+  width: calc(var(--p) * 1133);
+  padding-left: calc(var(--p) * 2);
   display: grid;
   grid-template-columns: calc(var(--p) * 541) calc(var(--p) * 432);
   grid-template-areas:
@@ -317,8 +318,8 @@ a:hover { opacity: .75; }
   align-items: center;
   justify-content: center;
   gap: calc(var(--p) * 65);
-  width: calc(var(--p) * 1241);
-  margin: calc(var(--p) * 50) 0 0 calc(var(--p) * -67);
+  width: calc(var(--p) * 1133);
+  margin: calc(var(--p) * 50) 0 0 calc(var(--p) * -2);
 }
 
 .footer__logo {
@@ -391,25 +392,15 @@ a:hover { opacity: .75; }
   letter-spacing: 0;
 }
 
+
 /* =========================================================
-   MÓVIL — misma composición, centrada y casi a todo el ancho.
-   El alto es el de la propia carta (sin forzar la pantalla).
+   MÓVIL — misma composición, casi a todo el ancho,
+   centrada en la pantalla
    ========================================================= */
 @media (max-width: 700px) {
-  .page {
-    --p: calc(92vw / 1133);          /* 92vw = ancho de la carta en móvil */
-    min-height: 0;
-    padding: 6vw 0;
-  }
-  .sheet {
-    width: calc(var(--p) * 1133);    /* ancho real de la carta (caja de SALSAS) */
-    padding-left: calc(var(--p) * 2);
-  }
-  .footer {
-    width: calc(var(--p) * 1133);
-    margin-left: calc(var(--p) * -2);
-  }
+  .page { --p: calc(92vw / 1133); }
 }
+
 /* =========================================================
    ENTRADA: al cargar, la página aparece a través de un
    fundido desde una pantalla roja
